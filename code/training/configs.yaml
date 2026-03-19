@@ -1,0 +1,244 @@
+# DreamerV3 config profiles for Anima environments
+# Used by dreamer_sorting.py, dreamer_binary.py, dreamer_foraging.py, dreamer_combined.py, and their train launchers
+#
+# NOTE: PyYAML 6.0+ with SafeLoader treats bare scientific notation (5e5)
+# as strings. The loading code in dreamer_*.py / train_*.py
+# has _coerce_scientific() to handle this.
+
+sorting_discrete:
+  task: sorting_world
+  steps: 5e5
+  action_repeat: 1
+  envs: 1
+  train_ratio: 32
+  time_limit: 3000
+  prefill: 5000
+  video_pred_log: false
+  compile: false
+  device: 'mps'
+  precision: 32
+  encoder:
+    mlp_keys: '.*'
+    cnn_keys: '$^'
+    mlp_layers: 3
+    mlp_units: 512
+  decoder:
+    mlp_keys: '.*'
+    cnn_keys: '$^'
+    mlp_layers: 3
+    mlp_units: 512
+  actor:
+    layers: 3
+    dist: 'onehot'
+    std: 'none'
+  critic:
+    layers: 3
+  reward_head:
+    layers: 3
+  cont_head:
+    layers: 3
+  imag_gradient: 'reinforce'
+
+binary_counting:
+  task: binary_counting
+  steps: 5e5
+  action_repeat: 1
+  envs: 1
+  train_ratio: 32
+  time_limit: 2000
+  prefill: 5000
+  video_pred_log: false
+  compile: false
+  device: 'mps'
+  precision: 32
+  encoder:
+    mlp_keys: '.*'
+    cnn_keys: '$^'
+    mlp_layers: 3
+    mlp_units: 512
+  decoder:
+    mlp_keys: '.*'
+    cnn_keys: '$^'
+    mlp_layers: 3
+    mlp_units: 512
+  actor:
+    layers: 3
+    dist: 'onehot'
+    std: 'none'
+  critic:
+    layers: 3
+  reward_head:
+    layers: 3
+  cont_head:
+    layers: 3
+  imag_gradient: 'reinforce'
+
+foraging:
+  task: foraging_world
+  steps: 5e5
+  action_repeat: 1
+  envs: 1
+  train_ratio: 32
+  time_limit: 2000
+  prefill: 5000
+  video_pred_log: false
+  compile: false
+  device: 'mps'
+  precision: 32
+  encoder:
+    mlp_keys: '.*'
+    cnn_keys: '$^'
+    mlp_layers: 3
+    mlp_units: 512
+  decoder:
+    mlp_keys: '.*'
+    cnn_keys: '$^'
+    mlp_layers: 3
+    mlp_units: 512
+  actor:
+    layers: 3
+    dist: 'onehot'
+    std: 'none'
+  critic:
+    layers: 3
+  reward_head:
+    layers: 3
+  cont_head:
+    layers: 3
+  imag_gradient: 'reinforce'
+
+combined_counting:
+  task: combined_counting
+  steps: 5e5
+  action_repeat: 1
+  envs: 1
+  train_ratio: 32
+  time_limit: 3000
+  prefill: 5000
+  video_pred_log: false
+  compile: false
+  device: 'mps'
+  precision: 32
+  encoder:
+    mlp_keys: '.*'
+    cnn_keys: '$^'
+    mlp_layers: 3
+    mlp_units: 512
+  decoder:
+    mlp_keys: '.*'
+    cnn_keys: '$^'
+    mlp_layers: 3
+    mlp_units: 512
+  actor:
+    layers: 3
+    dist: 'onehot'
+    std: 'none'
+  critic:
+    layers: 3
+  reward_head:
+    layers: 3
+  cont_head:
+    layers: 3
+  imag_gradient: 'reinforce'
+
+classify_passive:
+  task: classify_passive
+  steps: 5e5
+  action_repeat: 1
+  envs: 1
+  train_ratio: 32
+  time_limit: 2000
+  prefill: 5000
+  video_pred_log: false
+  compile: false
+  device: 'mps'
+  precision: 32
+  encoder:
+    mlp_keys: '.*'
+    cnn_keys: '$^'
+    mlp_layers: 3
+    mlp_units: 512
+  decoder:
+    mlp_keys: '.*'
+    cnn_keys: '$^'
+    mlp_layers: 3
+    mlp_units: 512
+  actor:
+    layers: 3
+    dist: 'onehot'
+    std: 'none'
+  critic:
+    layers: 3
+  reward_head:
+    layers: 3
+  cont_head:
+    layers: 3
+  imag_gradient: 'reinforce'
+
+classify_dynamic:
+  task: classify_dynamic
+  steps: 5e5
+  action_repeat: 1
+  envs: 1
+  train_ratio: 32
+  time_limit: 2000
+  prefill: 5000
+  video_pred_log: false
+  compile: false
+  device: 'mps'
+  precision: 32
+  encoder:
+    mlp_keys: '.*'
+    cnn_keys: '$^'
+    mlp_layers: 3
+    mlp_units: 512
+  decoder:
+    mlp_keys: '.*'
+    cnn_keys: '$^'
+    mlp_layers: 3
+    mlp_units: 512
+  actor:
+    layers: 3
+    dist: 'onehot'
+    std: 'none'
+  critic:
+    layers: 3
+  reward_head:
+    layers: 3
+  cont_head:
+    layers: 3
+  imag_gradient: 'reinforce'
+
+boundary_sort:
+  task: boundary_sort
+  steps: 3e5
+  action_repeat: 1
+  envs: 1
+  train_ratio: 32
+  time_limit: 2000
+  prefill: 5000
+  video_pred_log: false
+  compile: false
+  device: 'mps'
+  precision: 32
+  encoder:
+    mlp_keys: '.*'
+    cnn_keys: '$^'
+    mlp_layers: 3
+    mlp_units: 512
+  decoder:
+    mlp_keys: '.*'
+    cnn_keys: '$^'
+    mlp_layers: 3
+    mlp_units: 512
+  actor:
+    layers: 3
+    dist: 'onehot'
+    std: 'none'
+  critic:
+    layers: 3
+  reward_head:
+    layers: 3
+  cont_head:
+    layers: 3
+  imag_gradient: 'reinforce'
