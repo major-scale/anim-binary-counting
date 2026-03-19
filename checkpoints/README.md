@@ -13,7 +13,7 @@ checkpoints/
     └── dreamer_weights.bin
 ```
 
-**HuggingFace link:** *(Coming soon — will be uploaded before code release)*
+**HuggingFace link:** [major-scale/anim-binary-counting](https://huggingface.co/major-scale/anim-binary-counting)
 
 ## What's in the checkpoint
 
@@ -33,4 +33,4 @@ data/
 └── battery.npz
 ```
 
-This will be included in the HuggingFace release alongside the checkpoint.
+Download from the same HuggingFace repo above.
